@@ -115,10 +115,23 @@ document.querySelectorAll('.box').forEach(item => {
         getId = item.id //ex: b23
         arr = Array.from(getId) // ['b', '2', '3']
         arr.shift() // ['2','3']
-        aside = eval(arr.pop()) // ['2']
+        aside = eval(arr.pop()) // ['2'] aside = 3
         arr.push('0') // ['2' , '0']
-        aup = eval(arr.join(''))
-        a = aside + aup
+        aup = eval(arr.join('')) // aup = 20
+        a = aside + aup // a = 23
+
+
+        function whoMoving(toggle){
+
+            //pawn
+
+            if(item.innerText == '${toggle}pawn')
+            {
+                item.style.backgroundColor = 'pink'
+
+                }
+            
+        }
 
    })
 })

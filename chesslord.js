@@ -113,12 +113,12 @@ document.querySelectorAll('.box').forEach(item => {
 
 
         getId = item.id //ex: b23
-        arr = Array.from(getId) // ['b', '2', '3']
-        arr.shift() // ['2','3']
-        aside = eval(arr.pop()) // ['2'] aside = 3
-        arr.push('0') // ['2' , '0']
-        aup = eval(arr.join('')) // aup = 20
-        a = aside + aup // a = 23
+        arr = Array.from(getId) // ['b', '7', '0', '1']
+        arr.shift() // ['7','0', '1']
+        aside = eval(arr.pop()) // ['7', '0'] aside = 1
+        arr.push('0') // ['7', '0', '0']
+        aup = eval(arr.join('')) // aup = 700
+        a = aside + aup // a = 701
 
 
         function whoMoving(toggle){
@@ -128,6 +128,28 @@ document.querySelectorAll('.box').forEach(item => {
             if(item.innerText == '${toggle}pawn')
             {
                 item.style.backgroundColor = 'pink'
+
+                if(tog % 2 !==0 && aup < 800){ //white moves(odd numbers)
+
+                    if(aup == 200 && document.getElemnentById('b${a + 100}').innerText.length == 0){
+                        document.getElementById('b${a + 100}').style.backgroundColor = 'green'
+                        if(aup == 200 && document.getElementById('b${a + 200}').innerText.length == 0){
+                        document.getElementById('b${a + 200}').style.backgroundColor = 'green'
+                    }
+
+                    if(aup !== 200 && document.getElementById('b${a + 100}').innerText.length == 0){
+                        document.getElementById('b${a + 100}').style.backgroundColor = 'green'
+                    }
+
+                    if(aside < 8 && document.getElementById('b${a + 100 + 1}').innerText.length !== 0){
+                        document.getElementById('b${a + 100 + 1}').style.backgroundColor = 'green'
+                    }
+
+                    if(aside > 1 && document.getElementById('b${a + 100 - 1}').innerText.length !== 0){
+                        document.getElementById('b${a + 100 - 1}').style.backgroundColor = 'green'
+                    }
+
+                }
 
                 }
             

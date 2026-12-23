@@ -132,28 +132,83 @@ document.querySelectorAll('.box').forEach(item => {
                 if(tog % 2 !==0 && aup < 800){ //white moves(odd numbers)
 
                     if(aup == 200 && document.getElemnentById('b${a + 100}').innerText.length == 0){
-                        document.getElementById('b${a + 100}').style.backgroundColor = 'green'
-                        if(aup == 200 && document.getElementById('b${a + 200}').innerText.length == 0){
-                        document.getElementById('b${a + 200}').style.backgroundColor = 'green'
+                        document.getElementById(`b${a + 100}`).style.backgroundColor = 'green'
+                        if(aup == 200 && document.getElementById(`b${a + 200}`).innerText.length == 0){
+                            document.getElementById(`b${a + 200}`).style.backgroundColor = 'green'
+                        }
                     }
 
-                    if(aup !== 200 && document.getElementById('b${a + 100}').innerText.length == 0){
-                        document.getElementById('b${a + 100}').style.backgroundColor = 'green'
+                    if(aup !== 200 && document.getElementById(`b${a + 100}`).innerText.length == 0){
+                        document.getElementById(`b${a + 100}`).style.backgroundColor = 'green'
                     }
 
-                    if(aside < 8 && document.getElementById('b${a + 100 + 1}').innerText.length !== 0){
-                        document.getElementById('b${a + 100 + 1}').style.backgroundColor = 'green'
+                    if(aside < 8 && document.getElementById(`b${a + 100 + 1}`).innerText.length == 0){
+                        document.getElementById(`b${a + 100 + 1}`).style.backgroundColor = 'green'
                     }
 
-                    if(aside > 1 && document.getElementById('b${a + 100 - 1}').innerText.length !== 0){
-                        document.getElementById('b${a + 100 - 1}').style.backgroundColor = 'green'
+                    if(aside > 1 && document.getElementById(`b${a + 100 - 1}`).innerText.length == 0){
+                        document.getElementById(`b${a + 100 - 1}`).style.backgroundColor = 'green'
                     }
 
                 }
 
+                if (tog % 2 == 0 && aup > 100){ //black moves(even numbers)
+
+                    if(aup == 700 && document.getElementById(`b${a - 100}`).innerText.length == 0){
+                        document.getElementById(`b${a - 100}`).style.backgroundColor = 'green'
+                        if(aup == 700 && document.getElementById(`b${a - 200}`).innerText.length == 0){
+                            document.getElementById(`b${a - 200}`).style.backgroundColor = 'green'
+                        }
+
+                    }
+                    
+                    if(aup !== 700 && document.getElementById(`b${a - 100}`).innerText.length == 0){
+                        document.getElementById(`b${a - 100}`).style.backgroundColor = 'green'
+                    }
+
+                    if(aup !== 700 && aside < 8 && document.getElementById(`b${a - 100 + 1}`).innerText.length == 0){
+                        document.getElementById(`b${a - 100 + 1}`).style.backgroundColor = 'green'
+                    }
+
+                    if(aup !== 700 && aside > 1 && document.getElementById(`b${a - 100 - 1}`).innerText.length == 0){
+                        document.getElementById(`b${a - 100 - 1}`).style.backgroundColor = 'green'
+                    }
+
                 }
-            
-        }
+            }
+
+            //King
+
+            if(innerText == '${toggle}king'){
+
+                if(aside < 8 && document.getElementById(`b${a + 1}`).innerText.length == 0){
+                    document.getElementById(`b${a + 1}`).style.backgroundColor = 'green'
+                }
+
+                if(aside > 1 && document.getElementById(`b${a - 1}`).innerText.length == 0){
+                    document.getElementById(`b${a - 1}`).style.backgroundColor = 'green'
+                }
+
+                if(aup < 800 && document.getElementById(`b${a + 100}`).innerText.length == 0){
+                    document.getElementById(`b${a + 100}`).style.backgroundColor = 'green'
+                }
+
+                if(aup > 100 && document.getElementById(`b${a - 100}`).innerText.length == 0){
+                    document.getElementById(`b${a - 100}`).style.backgroundColor = 'green'
+                }
+
+                if(aup < 800 && aside < 8 && document.getElementById(`b${a + 100 + 1}`).innerText.length == 0){
+                    document.getElementById(`b${a + 100 + 1}`).style.backgroundColor = 'green'
+                }
+
+                if(aup < 800 && aside > 1 && document.getElementById(`b${a + 100 - 1}`).innerText.length == 0){
+                    document.getElementById(`b${a + 100 - 1}`).style.backgroundColor = 'green'
+                }
+
+                if(aup > 100 && aside < 8 && document.getElementById(`b${a - 100 + 1}`).innerText.length == 0){
+                    document.getElementById(`b${a - 100 + 1}`).style.backgroundColor = 'green'
+                }
+
 
    })
 })
